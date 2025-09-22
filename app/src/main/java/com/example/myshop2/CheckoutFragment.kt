@@ -1,0 +1,44 @@
+package com.example.myshop2
+
+import android.os.Bundle
+import androidx.fragment.app.Fragment
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
+import com.example.myshop2.databinding.FragmentCheckoutBinding
+
+
+class CheckoutFragment : Fragment() {
+    private var _binding: FragmentCheckoutBinding? = null
+    private val binding get() = _binding!!
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding =FragmentCheckoutBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        with(binding){
+            val args: CheckoutFragmentArgs by navArgs()
+            txtProductName.setText(args.productName)
+            var productName = args.productName
+
+            txtProductName.text = productName
+
+            edtAddress.setOnClickListener {
+
+                var action = CheckoutFragmentDirections.actionCheckoutFragmentToAddressFragment()
+
+                findNavController().navigate(action)
+            }
+        }
+    }
+}
+
+
+
+
